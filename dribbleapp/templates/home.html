@@ -1,0 +1,357 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble Clone</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #222;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    background: white;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span,
+footer span {
+    color: #ea4c89;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a,
+.nav-buttons a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #ea4c89;
+}
+
+.signup {
+    background: #ea4c89;
+    color: white !important;
+    padding: 12px 20px;
+    border-radius: 25px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #fce7ef;
+}
+
+.tag {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    background: white;
+    padding: 10px;
+    border-radius: 30px;
+    display: flex;
+    max-width: 450px;
+    margin: auto;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+}
+
+.search-box button {
+    background: #ea4c89;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 35px 15px;
+}
+
+.categories button {
+    padding: 12px 22px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    background: white;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #ea4c89;
+    color: white;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 20px 6%;
+}
+
+.card {
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.details span {
+    color: #ea4c89;
+}
+
+.card p {
+    color: #888;
+    margin-top: 8px;
+}
+
+/* Join Section */
+.join {
+    text-align: center;
+    background: #fce7ef;
+    padding: 65px 20px;
+    margin-top: 50px;
+}
+
+.join h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.join p {
+    margin-bottom: 25px;
+}
+
+.join-btn {
+    display: inline-block;
+    background: #ea4c89;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="logo">dribbble<span>.</span></h2>
+
+        <div class="nav-links">
+            <a href="#">Inspiration</a>
+            <a href="#">Find Work</a>
+            <a href="#">Learn Design</a>
+            <a href="#">Go Pro</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="#" class="signin">Sign In</a>
+            <a href="#" class="signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="tag">Discover the world's top designers</span>
+
+        <h1>Find your next<br>design inspiration</h1>
+
+        <p>
+            Explore creative designs and discover amazing ideas
+            from talented designers around the world.
+        </p>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for designs...">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <!-- Category Section -->
+    <section class="categories">
+        <button>Discover</button>
+        <button>Animation</button>
+        <button>Branding</button>
+        <button>Illustration</button>
+        <button>Mobile</button>
+        <button>Web Design</button>
+    </section>
+
+    <!-- Design Gallery -->
+    <section class="gallery">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Web design">
+            <div class="details">
+                <h3>Creative Website</h3>
+                <span>♥ 245</span>
+            </div>
+            <p>Alex Morgan</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600" alt="Brand design">
+            <div class="details">
+                <h3>Brand Identity</h3>
+                <span>♥ 189</span>
+            </div>
+            <p>Sarah Design</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600" alt="Creative design">
+            <div class="details">
+                <h3>Creative Studio</h3>
+                <span>♥ 320</span>
+            </div>
+            <p>John Smith</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600" alt="Portfolio design">
+            <div class="details">
+                <h3>Portfolio Design</h3>
+                <span>♥ 156</span>
+            </div>
+            <p>Emma Wilson</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=600" alt="Graphic design">
+            <div class="details">
+                <h3>Colorful Graphics</h3>
+                <span>♥ 278</span>
+            </div>
+            <p>David Lee</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600" alt="Digital art">
+            <div class="details">
+                <h3>Digital Art</h3>
+                <span>♥ 210</span>
+            </div>
+            <p>Olivia Brown</p>
+        </div>
+
+    </section>
+
+    <!-- Join Section -->
+    <section class="join">
+        <h1>Explore creative inspiration</h1>
+        <p>Find amazing designs and share your creativity with the world.</p>
+        <a href="#" class="join-btn">Join Dribbble</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>dribbble<span>.</span></h2>
+        <p>Designed by: Your Name</p>
+        <p>Register Number: Your Register Number</p>
+        <p>© 2026 Dribbble Clone. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
